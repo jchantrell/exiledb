@@ -33,11 +33,15 @@ func ParseGameVersion(version string) (int, error) {
 		return 0, fmt.Errorf("invalid major version number: %s", parts[0])
 	}
 
-	if majorVersion < 3 || majorVersion > 4 {
-		return 0, fmt.Errorf("unsupported game version: %d (must be 3.x or 4.x)", majorVersion)
+	switch majorVersion {
+	case 3, 4:
+		return majorVersion, nil
+	case 1:
+		// PoE2's 1.0 launch reset its CDN patch numbering from 4.x to 1.x.
+		return 4, nil
+	default:
+		return 0, fmt.Errorf("unsupported game version: %d (must be 3.x, 4.x or PoE2 1.x)", majorVersion)
 	}
-
-	return majorVersion, nil
 }
 
 func IsPoE2(version string) bool {
