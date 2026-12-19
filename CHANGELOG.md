@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/jchantrell/exiledb/compare/v1.9.0...v1.9.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **poe:** accept PoE2 1.x patch versions ([b011452](https://github.com/jchantrell/exiledb/commit/b011452fa385e9081af757cd0f89f92889a14fba))
+
 ## [1.9.0](https://github.com/jchantrell/exiledb/compare/v1.8.0...v1.9.0) (2026-07-21)
 
 
