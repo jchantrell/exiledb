@@ -42,7 +42,7 @@ jobs:
           else
             echo "::warning::poe1 version invalid: '$POE1' - skipping poe1"
           fi
-          if [[ "$POE2" =~ ^4(\.[0-9]+)+$ ]]; then
+          if [[ "$POE2" =~ ^[14](\.[0-9]+)+$ ]]; then
             echo "poe2_version=$POE2" >> "$GITHUB_OUTPUT"
           else
             echo "::warning::poe2 version invalid: '$POE2' - skipping poe2"
@@ -117,7 +117,7 @@ jobs:
           # recorded manifest correlated to the CDN version we publish.
           if [ "$RUN" = "true" ] && [ -n "$MANIFEST" ]; then
             LATEST=$(gh release list --repo "$REPO" --limit 1000 --json tagName --jq '.[].tagName' \
-              | sed -n "s/^data-$GAME-//p" | grep -E '^[0-9]+(\.[0-9]+)+$' | sort -V | tail -1)
+              | sed -n "s/^data-$GAME-//p" | grep -E '^[0-9]+(\.[0-9]+)+$' | .github/scripts/version-sort.sh "$GAME" | tail -1)
             if [ -n "$LATEST" ]; then
               PREV_M=$(curl -sfL "https://github.com/$REPO/releases/download/data-$GAME-$LATEST/versions.json" | jq -r '.manifest // empty' 2>/dev/null)
               if [ -n "$PREV_M" ] && [ "$MANIFEST" = "$PREV_M" ]; then
@@ -188,7 +188,7 @@ jobs:
           DAT_TOTAL=$(wc -l < out/dat-stats.jsonl)
           TAGS=$(gh release list --repo "$REPO" --limit 1000 --json tagName --jq '.[].tagName')
           PREV=$({ printf '%s\n' "$TAGS" | sed -n "s/^data-$GAME-//p" | grep -E '^[0-9]+(\.[0-9]+)+$'; echo "$VERSION"; } \
-            | sort -uV | awk -v v="$VERSION" '$0==v{print p; exit}{p=$0}')
+            | .github/scripts/version-sort.sh "$GAME" | awk -v v="$VERSION" '$0==v{print p; exit}{p=$0}')
 
           TAB=$(printf '\t')
           DAT_LINE="- Dat tables: $DAT_TOTAL (\`dat-stats.jsonl\`)"
