@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.2](https://github.com/jchantrell/exiledb/compare/v1.9.1...v1.9.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ci:** handle PoE2 1.x versions in data workflow ([#19](https://github.com/jchantrell/exiledb/issues/19)) ([db882b4](https://github.com/jchantrell/exiledb/commit/db882b402636f0b21dcdd7b49e91018bbb0433c1))
+
 ## [1.9.1](https://github.com/jchantrell/exiledb/compare/v1.9.0...v1.9.1) (2026-12-19)
 
 
